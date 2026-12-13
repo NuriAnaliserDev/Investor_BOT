@@ -526,6 +526,11 @@
           username: tgUser.username || ''
         };
       }
+      const sp = new URLSearchParams(window.location.search);
+      const urlUid = sp.get('uid');
+      if (urlUid) {
+        return { id: String(urlUid), name: sp.get('name') || 'Foydalanuvchi', username: '' };
+      }
       let webId = localStorage.getItem('aqlli_web_uid');
       if (!webId) {
         webId = 'web_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
@@ -533,7 +538,6 @@
       }
       return { id: webId, name: 'Mehmon', username: '' };
     }
-
     function getStorageKey() {
       return 'aqlli_hisobchi_u_' + getCurrentUser().id;
     }
